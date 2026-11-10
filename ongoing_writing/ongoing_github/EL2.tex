@@ -1,5 +1,8 @@
 \documentclass{elsinta}
 \usepackage{url}
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+\usepackage{enumerate}
 
 % --- Memasukkan Data Dokumen Menggunakan Perintah Baru ---
 \projectcode{EL2}
@@ -109,32 +112,175 @@ dan batas kenaikan suhu maksimum pada winding.
 
 \subsubsection*{Identifikasi Solusi Terdahulu:}
 \begin{enumerate}
-    \item \textbf{SKF QuickCollect CMDT 391 (Komersial):}
+    \item \textbf{SKF CMDT 392 (Komersial)}
     \begin{enumerate}
-        \item \textbf{Fitur:} Sensor getaran, kondisi bearing, dan suhu terpadu yang mampu diintegrasikan dengan aplikasi pemantauan cloud terkoneksi android dan iOS \cite{SKFGroup2021}, wujud produk ditampilkan pada gambar EL2.1.
-        \item \textbf{Kelebihan:} Maksimum percepatan ($50g$), rentang frekuensi internal sensor ($\leq f \leq 10000Hz$), \textit{sample rate} ($256\leq sr \leq 32768$) sampel \cite{SKFGroup2025}, aplikasi mudah dioperasikan pengguna.
-        \item \textbf{Kekurangan:} Harga sangat mahal yang berkisar $Rp26.000.000,00$ hingga $Rp50.000.000,00$, solusi berlebihan untuk sistem skala Usaha Mikro, Kecil, dan Menengah (UMKM).
-        \item \textbf{Celah produk:} Mengembangkan solusi pemantauan motor induksi minim biaya yang dilengkapi aplikasi pemantauan yang mampu dioperasikan jarak jauh.
+        \item \textbf{Deskripsi}
+        
+        SKF CMDT 392 merupakan sensor portabel yang mampu mengukur
+        parameter getaran, kondisi \textit{bearing}, dan suhu\cite{SKFGroup2021}. Sensor ini
+        memiliki fitur \textit{Bluetooth} yang mampu terkoneksi \textit{smartphone} baik dengan
+        sistem operasi \textit{Android} dan \textit{iOS}.
+
+        \item \textbf{Kelebihan\cite{SKFGroup2025}}
+        \begin{enumerate}[1.]
+            \item \textit{Magnet base} untuk memudahkan pemasangan gawai pada mesin.
+            \item Rentang suhu operasi dari -20  hingga 60 $^\circ$C.
+            \item Rentang frekuensi internal sensor
+        
+            \begin{tabular}{lll}
+            Noise               & Rentang frekuensi (Hz) \\
+            +/- 5\%             & 5 hingga 3000\\
+            +/- 10\%            & 3 hingga 5000\\
+            +/- 3 dB            & 1 hingga 10000\\
+            \end{tabular}
+            
+            \item Percepatan maksimum hingga 50 g (peak-to-peak, RMS dan peak), 1 Hz hingga 10000 Hz.
+            \item Kecepatan maksimum hingga 55 mm/s RMS (peak-to-peak, RMS dan peak), 1 Hz hingga 10000 Hz.
+            \item Suhu maksimum hingga 100 $^\circ$C +/- 2 $^\circ$C.
+            \item Bentuk gelombang getaran-waktu
+            
+            \begin{tabular}{lll}
+            \textit{Sampling rate}  & 256 Hz hingga 25.6 kHz\\
+            Panjang sampel          & 256 hingga 8192 sampel (Enlight proCollect App dan Enlight Centre)\\
+                                    & 256 hingga 32768 sampel (SKF QuickCollect App)\\
+            \end{tabular}
+
+            \item Spektrum / FFT
+            
+            \begin{tabular}{lll}
+            Frekuensi maksimum  & 100 Hz hingga 10 kHz \\
+            Resolusi            & 100 hingga 3200 baris (Enlight proCollect App dan Enlight Centre) \\
+                                & 100 hingga 12800 baris (SKF QuickCollect)
+            \end{tabular}
+
+            \item Opsi High-Pass Filter (HPF)
+            
+            \begin{tabular}{lll}
+                Tipe Data   & Ukuran    & Satuan\\
+                Akselerasi  & 0, 2, 10, 70  & Hertz (Hz)\\
+                Kecepatan   & 0, 2, 10, 70  & Hertz (Hz)\\
+                Akselerasi (enveloped)  & Off & \\
+            \end{tabular}
+        \end{enumerate}
+        
+        \item \textbf{Kekurangan}
+        
+        Harga sangat mahal yang berkisar Rp26.000.000,00 hingga Rp50.000.000,00, solusi berlebihan untuk sistem skala Usaha Mikro, Kecil, dan Menengah (UMKM).
+        
+        \item \textbf{Celah produk}
+        
+        Mengembangkan solusi pemantauan motor induksi minim biaya yang dilengkapi aplikasi pemantauan yang mampu dioperasikan jarak jauh.
     \end{enumerate}
-    \item \textbf{Siemens SIDRIVE IQ (Komersial):}
-    \begin{enumerate}
-        \item \textbf{Fitur:} Jasa IoT industri dalam pemantauan kondisi, \textit{Preventive Maintenance} (PM), analisis kegagalan reaktif \cite{SiemensAG2023}.
-        \item \textbf{Kelebihan:} Sistem analitik berbasis IoT dengan dukungan kendali jarak jauh, \textit{Motor Damage Detection System}, Pemodelan numerik berbasis \textit{Internet of Things} (IoT) cloud\cite{SiemensAG2023}.
-        \item \textbf{Kekurangan:} Sistem SIDRIVE IQ dilakukan melalui platform cloud Siemens, biaya implementasi tinggi sehingga tidak cocok untuk industri tingkat UMKM, ekosistem yang bersifat \textit{vendor lock-in}, algoritma analistik yang bersifat eksklusif.
-        \item \textbf{Celah produk:} Merancang sistem pemantauan kondisi motor induksi berbasis sensor getaran dan sensor suhu yang berbiaya rendah sehingga mampu diakses bisnis skala UMKM. Mengembangkan model yang mampu dilatih menggunakan data motor induksi sehingga mampu mendeteksi kerusakan dan melakukan klasifikasi kerusakan pada motor induksi.
-    \end{enumerate}
+
+Keterangan;
+
+\begin{tabular}{lll}
+    Gravity (g)     & = 9.8 $m/s^2$     & Satuan ukur percepatan getaran \\
+    Hertz (Hz)      &                   & Satuan ukur frekuensi\\
+    bit             &                   & Satuan ukur ...\\
+\end{tabular}
+
+    % \item \textbf{Siemens SIDRIVE IQ (Komersial)}
+    % \begin{enumerate}
+    %     \item \textbf{Deskripsi}
+        
+    %     Jasa IoT industri dalam pemantauan kondisi, \textit{Preventive Maintenance} (PM), analisis kegagalan reaktif \cite{SiemensAG2023}.
+        
+    %     \item \textbf{Kelebihan}
+        
+    %     Sistem analitik berbasis IoT dengan dukungan kendali jarak jauh, \textit{Motor Damage Detection System}, Pemodelan numerik berbasis \textit{Internet of Things} (IoT) cloud\cite{SiemensAG2023}.
+        
+    %     \item \textbf{Kekurangan}
+        
+    %     Sistem SIDRIVE IQ dilakukan melalui platform cloud Siemens, biaya implementasi tinggi sehingga tidak cocok untuk industri tingkat UMKM, ekosistem yang bersifat \textit{vendor lock-in}, algoritma analistik yang bersifat eksklusif.
+        
+    %     \item \textbf{Celah produk}
+        
+    %     Merancang sistem pemantauan kondisi motor induksi berbasis sensor getaran dan sensor suhu yang berbiaya rendah sehingga mampu diakses bisnis skala UMKM. Mengembangkan model yang mampu dilatih menggunakan data motor induksi sehingga mampu mendeteksi kerusakan dan melakukan klasifikasi kerusakan pada motor induksi.
+    
+    % \end{enumerate}
 \end{enumerate}
  
 \subsection{\RelResearchPatentsTitle}
 % Subbab ini mengulas penelitian ilmiah dan paten yang telah dipublikasikan terkait teknologi atau metodologi yang akan digunakan.
 \begin{enumerate}
-    \item \textbf{Paten:} Metode Pemantauan Getaran Rotating Equipment secara Real-Time dengan Pemrosesan FFT menggunakan Mikrokontroler (distribusi approval)\cite{Silaban2026}.
+    % \item \textbf{Paten:} Metode Pemantauan Getaran Rotating Equipment secara Real-Time dengan Pemrosesan FFT menggunakan Mikrokontroler (distribusi approval)\cite{Silaban2026}.
+    % \begin{enumerate}
+    %     \item \textbf{Studi:} Paten ini mengusulkan metode pemantauan getaran dan mikrokontroler ESP32 yang mengimplementasikan algoritma \textit{Fast-Fourier Transform} (FFT). Data getaran yang diperoleh sensor diproses secara \textit{real-time} pada mikrokontroler sehingga menghasilkan representasi domain waktu dan domain frekuensi. Data ini memungkinkan identfikasi karakteristik getaran.
+    %     \item \textbf{Relevansi dengan  MONTREAL-VT:} Paten ini menjadi landasan dalam implementasi pengolahan data yang diperoleh sensor getaran menjadi informasi kondisi motor induksi satu-fasa. Proses FFT merupakan proses konversi data getaran domain waktu menjadi domain frekuensi.
+    %     \item \textbf{Kontribusi  MONTREAL-VT:} Mengimplementasikan pemrosesan sinyal getaran dan mengembangkan algoritma konversi domain waktu yang merepresentasikan getaran ke domain frekuensi guna mendapatkan informasi kondisi motor induksi satu-fasa. MONTREAL-VT juga dilengkapi dengan fitur klasifikasi keparahan getaran dengan mengacu pada standar \textit{International Organization for Standardization} (ISO).
+    %     % visualisasi data pada laman web berbasis cloud, serta mengembangkan algoritma diagnostik berbasis parameter getaran dan suhu.
+    % \end{enumerate}
+    \item \textbf{Riset:} \textit{Signal based condition monitoring techniques for fault detection and diagnosis of induction motors: A state-of-the-art review \cite{Gangsar2020}}
     \begin{enumerate}
-        \item \textbf{Studi:} Paten ini mengusulkan metode pemantauan getaran dan mikrokontroler ESP32 yang mengimplementasikan algoritma \textit{Fast-Fourier Transform} (FFT). Data getaran yang diperoleh sensor diproses secara \textit{real-time} pada mikrokontroler sehingga menghasilkan representasi domain waktu dan domain frekuensi. Data ini memungkinkan identfikasi karakteristik getaran.
-        \item \textbf{Relevansi dengan  MONTREAL-VT:} Paten ini menjadi landasan dalam implementasi pengolahan data yang diperoleh sensor getaran menjadi informasi kondisi motor induksi satu-fasa. Proses FFT merupakan proses konversi data getaran domain waktu menjadi domain frekuensi.
-        \item \textbf{Kontribusi  MONTREAL-VT:} Mengimplementasikan pemrosesan sinyal getaran dan mengembangkan algoritma konversi domain waktu yang merepresentasikan getaran ke domain frekuensi guna mendapatkan informasi kondisi motor induksi satu-fasa. MONTREAL-VT juga dilengkapi dengan fitur klasifikasi keparahan getaran dengan mengacu pada standar \textit{International Organization for Standardization} (ISO).
-        % visualisasi data pada laman web berbasis cloud, serta mengembangkan algoritma diagnostik berbasis parameter getaran dan suhu.
+        \item \textbf{Studi}
+        
+                Pada artikel ini, Gangsar et al. menyajikan
+                penjelasan komprehensif mengenai \textit{signal-based condition monitoring} pada motor induksi.
+                Artikel ini mencakup beberapa topik yang berkaitan dengan \textit{condition monitoring}, yakni, klasifikasi kerusakan
+                pada motor induksi, menyajikan studi komparasi teknik \textit{condition monitoring} seperti getaran, arus, akustik, dan \textit{partial discharge}.
+                Artikel ini juga membahas mengenai keunggulan metode analisis getaran, dan analisis suhu, untuk
+                melaksanakan \textit{condition monitoring} pada motor induksi. Artikel ini juga menyajikan beberapa
+                formulasi penting untuk menentukan kerusakan pada motor induksi menggunakan metode \textit{rule-based}. Beberapa
+                parameter penting seperti frekuensi rotor bar ($f_b$), frekuensi bearing yang meliputi frekuensi inner-race ($f_i$), frekuensi
+                outer-race ($f_o$), frekuensi ball-bearing ($f_b$), dan frekuensi train/cage ($f_t$). 
+        \item \textbf{Relevansi dengan MONTREAL-VT}
+        
+                MONTREAL-VT merupakan gawai yang didesain
+                untuk melaksanakan \textit{condition monitoring} pada motor induksi satu fasa. Aspek \textit{Condition monitoring} yang
+                harus mampu dilakukan oleh sistem MONTREAL-VT mencakup sistem akuisisi data, real-time monitoring, hingga klasifikasi kerusakan.
+                Klasifikasi kerusakan yang disebutkan pada dokumen EL100 merupakan landasan penting untuk
+                menargetkan tipe kerusakan apa yang harus diprediksi oleh gawai MONTREAL-VT. 
+        \item \textbf{Kontribusi MONTREAL-VT} 
+
+                Mengembangkan gawai yang ditujukan untuk
+                melaksanakan \textit{condition monitoring} pada
+                motor induksi satu fasa.
     \end{enumerate}
+
+    \item \textbf{Riset:} \textit{A Comprehensive Review of Condition Based Prognostic Maintenance (CBPM) for Induction Motor \cite{Kumar2019}.}
+    \begin{enumerate}
+
+        \item \textbf{Studi}
+        
+                Artikel ini menyajikan aspek-aspek penting dari
+                \textit{condition monitoring} pada motor induksi, salah satunya adalah
+                langkah-langkah prosedural dalam tata laksana \textit{condition monitoring}.
+                Artikel ini membagi prosedur \textit{condition monitoring} menjadi
+                lima tahapan;
+
+                \begin{enumerate}
+                    \item   Pengukuran dengan menggunakan sensor.
+                    \item   Data akuisisi untuk mendapatkan fitur.
+                    \item   Deteksi dan klasifikasi kerusakan.
+                    \item   Diagnostik untuk penentuan kondisi mesin sehat dan rusak. 
+                \end{enumerate}
+
+                Selain itu, artikel ini juga menyajikan informasi mengenai
+                implementasi metode \textit{machine learning} dalam diagnostik motor.
+                Model yang telah diimplementasikan dalam diagnostik motor. Jaringan syaraf tiruan (JST)
+                atau lebih dikenal dengan \textit{artificial neural networks} (ANN) diimplementasikan
+                untuk mendeteksi kerusakan rotor bar dan keselarasan\cite{Su2007},
+                
+
+        \item \textbf{Relevansi dengan MONTREAL-VT}
+        
+                MONTREAL-VT 
+        
+        \item \textbf{Kontribusi MONTREAL-VT}
+    \end{enumerate} 
+
+    \item \textbf{Riset:} \textit{Design and Evaluation of Low-Cost Vibration-Based Machine
+                            Monitoring System for Hay Rotary Tedder} \cite{Mystkowski2022}
+        \begin{enumerate}
+            \item \textbf{Studi:} Artikel ini menyajikan proses desain dan implementasi
+            sistem pemantauan kondisi mesin \textit{rotary tedder} berbasis getaran dengan biaya minimal.
+            Gawai terdiri atas mikrokontroler AVR ATmega 128 yang diprogram dengan  bahasa \textit{assembler}.
+            Pada penelitian ini, beberapa tipe sensor diuji untuk mendapatkan
+            rasio harga-to-kinerja yang optimal, sensor yang diuji meliputi
+            ADXL356, MEAS 810M1, dan TE 820M1.
+        \end{enumerate}
+
     \item \textbf{Riset:} \textit{Health Monitoring of Induction Motor through Vibration Analysis} \cite{Sonowal2019}
     \begin{enumerate}
         \item \textbf{Studi:} Penelitian ini menerapkan \textit{Vibration Analysis Technique} (VAT) sebagai pendekatan Non-Destructive Testing (NDT) untuk memantau kondisi motor induksi tiga-fasa. Sistem dikembangkan menggunakan mikrokontroler dan sensor akselerometer untuk memperoleh sinyal percepatan getaran.
@@ -173,7 +319,7 @@ dan batas kenaikan suhu maksimum pada winding.
 \subsection{\LimitationsTitle}
 % Solusi-solusi  yang ada saat ini, baik produk komersial maupun prototipe hasil penelitian sebelumnya, memiliki beberapa keterbatasan kunci yang belum sepenuhnya teratasi. Contoh Keterbatasan:
 \begin{enumerate}
-    \item \textbf{Biaya Implementasi yang relatif tinggi bagi UMKM dan laboratorium pendidikan:} Solusi yang ada saat ini seperti SKF CMDT391\cite{SKFGroup2021} dan layanan Siemens SIDRIVE IQ\cite{SiemensAG2023} umumnya dirancang untuk aplikasi industri berskala besar dengan biaya investasi, lisensi, dan pemeliharaan yang relatif tinggi. Solusi tersebut berlebihan untuk industri kecil dan menengah, laboratorium pendidikan, maupun lingkungan penelitian.
+    \item \textbf{Biaya implementasi yang relatif tinggi bagi UMKM dan laboratorium pendidikan:} Solusi yang ada saat ini seperti SKF CMDT391\cite{SKFGroup2021} dan layanan Siemens SIDRIVE IQ\cite{SiemensAG2023} umumnya dirancang untuk aplikasi industri berskala besar dengan biaya investasi, lisensi, dan pemeliharaan yang relatif tinggi. Solusi tersebut berlebihan untuk industri kecil dan menengah, laboratorium pendidikan, maupun lingkungan penelitian.
     \item \textbf{Sistem kurang memiliki klasifikasi kerusakan yang detil:} Sistem pemantauan berbasis IoT yang hanya berfungsi sebagai alat akuisisi dan visualisasi data tanpa dibekali algoritma yang dapat mengidentifikasi jenis kerusakan secara langsung\cite{Sonowal2019}, beberapa sistem dibekali dengan identifikasi status motor yang kurang detil (contoh: waspada, aman)\cite{Yusro2025, Silaban2026}. Akibatnya, pengguna masih harus melakukan interpretasi data secara manual untuk mengidentifikasi bagian motor yang mengalami kerusakan. 
     \item \textbf{Proses penyimpanan dan pemrosesan masih dilakukan secara lokal:} Sebagian sistem masih menyimpan dan mengolah data secara lokal\cite{Silaban2026, Sonowal2019, Yusro2025}, sehingga proses penyimpanan dan pengolahan data sinyal getaran terlalu membebani mikrokontroler.
     \item \textbf{Sistem yang tidak dibekali sistem proteksi:} Sebagian sistem pemantauan kondisi motor hanya menyajikan data, dan informasi motor\cite{Sonowal2019, Silaban2026, Yusro2025}. Sistem pemantauan kondis yang baik memiliki komponen proteksi seperti \textit{Molded Case Circuit Breake}r (MCCB) atau \textit{Thermal Overload Relay} (TOR) sehingga mampu memutus sumber arus dari motor dalam kondisi waspada.
@@ -212,7 +358,63 @@ dan batas kenaikan suhu maksimum pada winding.
 
 \subsubsection{ISO 20816-1:2016}
 \textbf{Penjelasan:} 
-\cite{BritishStandardsInstitution2016} berisi panduan umum mengenai pengukuran dan evaluasi dari getaran mesin. ISO 20816 menjelaskan besaran fisik yang relevan pada proses pengukuran; \textit{displacement} ($\mu m$),\textit{ velocity} ($m/s$) pada pengukuran \textit{housing}, dan \textit{displacement peak-to-peak}. \textit{Broadband RMS} merupakan landasan untuk melakukan analisis. Panduan ini juga menyajikan model untuk menentukan tingkat keparahan kerusakan dalam kriteria besaran pada \textit{steady velocity}, \textit{constant-velocity region}, dan \textit{peak-to-peak displacement}.
+\cite{BritishStandardsInstitution2016} berisi panduan umum mengenai
+pengukuran dan evaluasi dari getaran mesin. ISO 20816 menjelaskan
+besaran fisik yang relevan pada proses pengukuran getaran pada mesin, termasuk
+motor induksi;
+\textit{displacement} ($\mu m$),\textit{velocity} ($m/s$) pada
+pengukuran \textit{housing}, dan \textit{displacement peak-to-peak}.
+% \textit{Broadband RMS} merupakan landasan untuk melakukan analisis.
+% Panduan ini juga menyajikan model untuk menentukan tingkat keparahan
+% kerusakan dalam kriteria besaran pada \textit{steady velocity},
+% \textit{constant-velocity region}, dan \textit{peak-to-peak
+% displacement}.
+Panduan ini menyajikan standar indikator untuk menentukan toleransi
+getaran pada mesin melalui klasifikasi keparahan getaran (\textit{vibration severity})
+sesuai dengan kelas mesin yang digunakan (I/II/III/IV). Oleh karena itu, kelas mesin
+harus diketahui terlebih dahulu sebelum menggunakan metode keparahan getaran.
+
+Pembagian kelas mesin menurut ISO 20816 tercantum pada tabel \ref{tab:klasifikasi_mesin}
+    \begin{table}[H]
+    \centering
+    \caption{Tabel klasifikasi kelas mesin berdasarkan rating daya dan fondasi mesin}
+    \label{tab:klasifikasi_mesin}
+    \begin{tabular}{|p{3cm}|p{6cm}|} \hline
+        \textbf{Kelas}                    & \textbf{Definisi}                                                                 \\  \hline
+        \multirow{2}{*}{\textbf{Kelas I}}       & Bagian mesin dan mesin terhubung secara integral secara utuh sebagai satu mesin   \\
+                                                & Rating daya hingga 15kW                                                           \\  \hline
+        \multirow{2}{*}{\textbf{Kelas II}}      & Mesin berukuran sedang tanpa fondasi khusus (rentang daya keluaran 15-75kW)       \\
+                                                & Mesin rigid (rating daya hingga 300kW) dengan fondasi khusus                      \\  \hline
+        \multirow{2}{*}{\textbf{Kelas III}}     & Large prime movers dengan massa rotasi pada fondasi rigid/berat                   \\  \hline
+        \multirow{2}{*}{\textbf{Kelas IV}}      & Large prime movers dan mesin lain dengan massa rotasi pada fondasi                \\  \hline
+    \end{tabular}
+    \end{table}
+
+    Apabila kelas mesin telah diketahui, maka tabel klasifikasi keparahan getaran pada tabel
+    \ref{tab:vibration_severity} dapat diimplementasikan pada untuk mengetahui kesehatan mesin.
+
+    \begin{table}[H]
+    \centering
+    \caption{Tabel klasifikasi keparahan getaran berdasarkan ISO 20816-1}
+    \label{tab:vibration_severity}
+    \begin{tabular}{|p{3cm}|p{3cm}|p{2cm}|p{2cm}|p{2cm}|p{2cm}|}  \cline{1-6}
+        \multicolumn{2}{|c|}{Rentang Keparahan Getaran} & \multicolumn{4}{|c|}{Penilaian kualitas tergantung kelas mesin} \\ \cline{0-5}
+        Velocity - in/s -Peak   & Velocity - mm/s - RMS & I     & II    & III   & IV    \\ \hline
+        0.015                   & 0.28                      & \cellcolor{green!70}      & \cellcolor{green!70}      & \cellcolor{green!70}      & \cellcolor{green!70}      \\ \hline
+        0.025                   & 0.45                      & \cellcolor{green!70}      & \cellcolor{green!70}      & \cellcolor{green!70}      & \cellcolor{green!70}      \\ \hline
+        0.039                   & 0.71                      & \cellcolor{green!70}      & \cellcolor{green!70}      & \cellcolor{green!70}      & \cellcolor{green!70}      \\ \hline
+        0.062                   & 1.12                      & \cellcolor{yellow!70}     & \cellcolor{green!70}      & \cellcolor{green!70}      & \cellcolor{green!70}      \\ \hline
+        0.099                   & 1.8                       & \cellcolor{yellow!70}     & \cellcolor{yellow!70}     & \cellcolor{green!70}      & \cellcolor{green!70}      \\ \hline
+        0.154                   & 2.8                       & \cellcolor{orange!70}     & \cellcolor{yellow!70}     & \cellcolor{yellow!70}     & \cellcolor{green!70}      \\ \hline
+        0.248                   & 4.5                       & \cellcolor{orange!70}     & \cellcolor{orange!70}     & \cellcolor{yellow!70}     & \cellcolor{yellow!70}     \\  \hline          
+        0.392                   & 7.1                       & \cellcolor{red!70}        & \cellcolor{orange!70}     & \cellcolor{orange!70}     & \cellcolor{yellow!70}     \\  \hline
+        0.617                   & 11.2                      & \cellcolor{red!70}        & \cellcolor{red!70}        & \cellcolor{orange!70}     & \cellcolor{orange!70}     \\  \hline
+        0.993                   & 18                        & \cellcolor{red!70}        & \cellcolor{red!70}        & \cellcolor{red!70}        & \cellcolor{orange!70}     \\  \hline
+        1.54                    & 28                        & \cellcolor{red!70}        & \cellcolor{red!70}        & \cellcolor{red!70}        & \cellcolor{red!70}        \\  \hline
+        2.48                    & 45                        & \cellcolor{red!70}        & \cellcolor{red!70}        & \cellcolor{red!70}        & \cellcolor{red!70}        \\  \hline
+        3.94                    & 71                        & \cellcolor{red!70}        & \cellcolor{red!70}        & \cellcolor{red!70}        & \cellcolor{red!70}        \\  \hline   
+    \end{tabular}
+    \end{table}
 
 \textbf{Penerapan pada proyek:} 
 \begin{enumerate}
