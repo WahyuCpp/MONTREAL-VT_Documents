@@ -114,6 +114,14 @@ dan batas kenaikan suhu maksimum pada winding.
 \subsubsection*{Identifikasi Solusi Terdahulu:}
 \begin{enumerate}
     \item \textbf{SKF CMDT 392 (Komersial)}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.4\textwidth]{image/doc/SKF_CMDT-1-CUT.jpg} % Ganti dengan path diagram Anda
+        \caption{Prototipe SKF CMDT 392}
+        \label{fig:cmdt_392}
+    \end{figure} 
+
     \begin{enumerate}
         \item \textbf{Deskripsi}
         
@@ -401,12 +409,27 @@ besaran fisik yang relevan pada proses pengukuran getaran pada mesin, termasuk
 motor induksi;
 \textit{displacement} ($\mu m$), \textit{velocity} ($mm/s$) pada
 pengukuran \textit{housing}, dan \textit{displacement peak-to-peak}.
-% \textit{Broadband RMS} merupakan landasan untuk melakukan analisis.
-% Panduan ini juga menyajikan model untuk menentukan tingkat keparahan
-% kerusakan dalam kriteria besaran pada \textit{steady velocity},
-% \textit{constant-velocity region}, dan \textit{peak-to-peak
-% displacement}.
-Panduan ini menyajikan standar indikator untuk menentukan toleransi
+Parameter \textit{velocity rms} merupakan metrik yang umum digunakan
+
+pada pengukuran getaran pada bearing housing motor. Persamaan
+\ref{equation:rms_velocity} menyajikan persamaan untuk menghitung
+kecepatan rms getaran.
+
+\begin{align}
+    \centering
+    \label{equation:rms_velocity}
+    v_{rms} = \sqrt{\frac{1}{T} \int_0^T v(t)^2 dt}
+\end{align}
+
+\begin{tabular}{lll}
+    $v_{rms}$ & = kecepatan rms (mm/s) \\
+    $v(t)$   & = kecepatan getaran terhadap waktu \\
+    $T$   & = waktu sampling \\
+\end{tabular}
+
+Metrik kecepatan rms ini dapat diaplikasikan untuk menilai kondisi mesin
+dengan mengacu pada tingkat keparahan getaran. Maka dari itu,
+standar ini menyajikan standar indikator untuk menentukan toleransi
 getaran pada mesin melalui klasifikasi keparahan getaran (\textit{vibration severity})
 sesuai dengan kelas mesin yang digunakan (I/II/III/IV). Oleh karena itu, kelas mesin
 harus diketahui terlebih dahulu sebelum menggunakan metode keparahan getaran.
@@ -419,8 +442,8 @@ Pembagian kelas mesin menurut ISO 20816 tercantum pada tabel \ref{tab:klasifikas
     \begin{tabular}{|p{3cm}|p{6cm}|} \hline
         \textbf{Kelas}                    & \textbf{Definisi}                                                                 \\  \hline
         \multirow{2}{*}{\textbf{Kelas I}}       & Bagian mesin dan mesin terhubung secara integral secara utuh sebagai satu mesin   \\
-                                                & Rating daya hingga 15kW                                                           \\  \hline
-        \multirow{2}{*}{\textbf{Kelas II}}      & Mesin berukuran sedang tanpa fondasi khusus (rentang daya keluaran 15-75kW)       \\
+                                                & Rating daya hingga 15 kW                                                           \\  \hline
+        \multirow{2}{*}{\textbf{Kelas II}}      & Mesin berukuran sedang tanpa fondasi khusus (rentang daya keluaran 15-75 kW)       \\
                                                 & Mesin rigid (rating daya hingga 300kW) dengan fondasi khusus                      \\  \hline
         \multirow{2}{*}{\textbf{Kelas III}}     & Large prime movers dengan massa rotasi pada fondasi rigid/berat                   \\  \hline
         \multirow{2}{*}{\textbf{Kelas IV}}      & Large prime movers dan mesin lain dengan massa rotasi pada fondasi                \\  \hline
@@ -464,7 +487,31 @@ Pembagian kelas mesin menurut ISO 20816 tercantum pada tabel \ref{tab:klasifikas
 
 \subsubsection{ISO 13373-1:2002}
 \textbf{Penjelasan:} 
-\cite{InternationalOrganizationforStandardization2002} mencakup bagian pertama mengenai standar ISO pada pemantauan kondisi mesin berbasis getaran. Panduan ini menunjukkan prosedur pengukuran dan pengumpulan data getaran yang digunakan untuk mengawasi kesehatan mesin. Panduan ini berisi mengenai petunjuk jenis sistem pemantauan, tipe pengukuran, panduan jenis transduser, besaran getaran yang diukur, referensi baseline dan trending (ISO 7919 dan seri ISO 10816). Lampiran dari panduan ini menyajikan tabel kecocokan tipe mesin terhadap lokasi transduser (Lampiran A), checklist jejak data (Lampiran B), \textit{signature} getaran umum yang memiliki korelasi dengan \textit{unbalance}, \textit{misalignment}, \textit{bearing wear}, \textit{rubs }(Lampiran C). dan penamaan formal untuk titik pengukuran (Lampiran D).
+\cite{InternationalOrganizationforStandardization2002}
+mencakup bagian pertama mengenai standar ISO pada
+pemantauan kondisi mesin berbasis getaran. Panduan ini menunjukkan
+prosedur pengukuran dan pengumpulan data getaran yang digunakan untuk
+mengawasi kesehatan mesin. Metode pemantauan kondisi mesin berbasis getaran
+dapat dilakukan secara kontinyu atau periodik dengan menggunakan sistem
+yang diintal secara permanen, semi-permanen, dan portabel.
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=1\textwidth]{image/doc/iso_13373_2.png} 
+        \caption{Blok diagram sistem pemantauan getaran portabel}
+        \label{fig:vibration_monitoring_system}
+    \end{figure} 
+
+
+% Panduan ini berisi mengenai petunjuk jenis
+% sistem pemantauan, tipe pengukuran, panduan jenis transduser, besaran
+% getaran yang diukur, referensi baseline dan trending (ISO 7919 dan seri
+% ISO 10816). Lampiran dari panduan ini menyajikan tabel kecocokan tipe
+% mesin terhadap lokasi transduser (Lampiran A), checklist jejak data
+% (Lampiran B), \textit{signature} getaran umum yang memiliki korelasi
+% dengan \textit{unbalance}, \textit{misalignment}, \textit{bearing wear},
+% \textit{rubs }(Lampiran C). dan penamaan formal untuk titik pengukuran
+% (Lampiran D).
 
 \textbf{Penerapan pada proyek:}
 \begin{enumerate}
