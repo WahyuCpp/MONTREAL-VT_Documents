@@ -1121,14 +1121,96 @@ sensor getaran mampu menangkap pola getaran dari motor.
         \label{fig:motor-belakang}
     \end{minipage}
 \end{figure}
+
+% \begin{align}
+%     I_{total} = (I_{ISPS} + I_{microSD}) + I_{proteksi} 
+% \end{align}
+
+\textbf{Perhitungan kapasitas arus PCB ISPS:}
+\begin{enumerate}
+    \item \textbf{Skenario 1: Wi-Fi connected, modul microSD standby}
+    
+    Skenario arus minimum
+    \begin{align}
+        I_{\mathrm{ISPS}} &= (I_{\mathrm{ESP32,WiFi,ON}} + I_{\mathrm{ADXL345}} + I_{\mathrm{LM35}} + I_{\mathrm{SCT\text{-}013\text{-}010}}) + I_{\mathrm{microSD,standby}} \\
+        I_{\mathrm{ISPS}} &= (80 + 0.14 + 0.05 + 0.1 + 0.4 + 1)\text{ mA} \\
+        I_{\mathrm{ISPS}} &= 81.79\text{ mA}
+    \end{align}
+
+    Skenario arus tipikal
+    \begin{align}
+        I_{\mathrm{ISPS}} &= (I_{\mathrm{ESP32,WiFi,ON}} + I_{\mathrm{ADXL345}} + I_{\mathrm{LM35}} + I_{\mathrm{SCT\text{-}013\text{-}010}}) + I_{\mathrm{microSD,standby}} \\
+        I_{\mathrm{ISPS}} &= (350 + 0.20 + 1.5 + 0.5 + 0.3 + 0.7 + 3)\text{ mA} \\
+        I_{\mathrm{ISPS}} &= 104.76\text{ mA}
+    \end{align}
+
+    Skenario arus maksimum
+    \begin{align}
+        I_{\mathrm{ISPS}} &= (I_{\mathrm{ESP32,WiFi,ON}} + I_{\mathrm{ADXL345}} + I_{\mathrm{LM35}} + I_{\mathrm{SCT\text{-}013\text{-}010}}) + I_{\mathrm{microSD,standby}} \\
+        I_{\mathrm{ISPS}} &= (350 + 0.20 + 1.5 + 0.5 + 1 + 5)\text{ mA} \\
+        I_{\mathrm{ISPS}} &= 357.2\text{ mA}
+    \end{align}
+
+    \item \textbf{Skenario 2: Wi-Fi not connected, modul microSD write data}
+    
+    Skenario arus minimum
+    \begin{align}
+        I_{\mathrm{ISPS}} &= (I_{\mathrm{ESP32,WiFi,OFF}} + I_{\mathrm{ADXL345}} + I_{\mathrm{LM35}} + I_{\mathrm{SCT\text{-}013\text{-}010}}) + I_{\mathrm{microSD,standby}} \\
+        I_{\mathrm{ISPS}} &= (40 + 0.14 + 0.05 + 0.1 + 0.4 + 30)\text{ mA} \\
+        I_{\mathrm{ISPS}} &= 70.69\text{ mA}
+    \end{align}
+
+    Skenario arus tipikal
+    \begin{align}
+        I_{\mathrm{ISPS}} &= (I_{\mathrm{ESP32,WiFi,OFF}} + I_{\mathrm{ADXL345}} + I_{\mathrm{LM35}} + I_{\mathrm{SCT\text{-}013\text{-}010}}) + I_{\mathrm{microSD,standby}} \\
+        I_{\mathrm{ISPS}} &= (60 + 0.16 + 0.5 + 0.3 + 0.7 + 60)\text{ mA} \\
+        I_{\mathrm{ISPS}} &= 121.66\text{ mA}
+    \end{align}
+
+    Skenario arus maksimum
+    \begin{align}
+        I_{\mathrm{ISPS}} &= (I_{\mathrm{ESP32,WiFi,OFF}} + I_{\mathrm{ADXL345}} + I_{\mathrm{LM35}} + I_{\mathrm{SCT\text{-}013\text{-}010}}) + I_{\mathrm{microSD,standby}} \\
+        I_{\mathrm{ISPS}} &= (80 + 0.20 + 1.5 + 0.5 + 1 + 100)\text{ mA} \\
+        I_{\mathrm{ISPS}} &= 183.2\text{ mA}
+    \end{align}
+
+    \item \textbf{Skenario 3: Wi-Fi connected, microSD deleting}
+
+    Skenario arus minimum
+    \begin{align}
+        I_{\mathrm{ISPS}} &= (I_{\mathrm{ESP32,WiFi,ON}} + I_{\mathrm{ADXL345}} + I_{\mathrm{LM35}} + I_{\mathrm{SCT\text{-}013\text{-}010}}) + I_{\mathrm{microSD,standby}} \\
+        I_{\mathrm{ISPS}} &= (80 + 0.14 + 0.05 + 0.1 + 0.4 + 1)\text{ mA} \\
+        I_{\mathrm{ISPS}} &= 81.79\text{ mA}
+    \end{align}
+
+    Skenario arus tipikal
+    \begin{align}
+        I_{\mathrm{ISPS}} &= (I_{\mathrm{ESP32,WiFi,ON}} + I_{\mathrm{ADXL345}} + I_{\mathrm{LM35}} + I_{\mathrm{SCT\text{-}013\text{-}010}}) + I_{\mathrm{microSD,standby}} \\
+        I_{\mathrm{ISPS}} &= (350 + 0.20 + 1.5 + 0.5 + 0.3 + 0.7 + 3)\text{ mA} \\
+        I_{\mathrm{ISPS}} &= 104.76\text{ mA}
+    \end{align}
+
+    Skenario arus maksimum
+    \begin{align}
+        I_{\mathrm{ISPS}} &= (I_{\mathrm{ESP32,WiFi,ON}} + I_{\mathrm{ADXL345}} + I_{\mathrm{LM35}} + I_{\mathrm{SCT\text{-}013\text{-}010}}) + I_{\mathrm{microSD,standby}} \\
+        I_{\mathrm{ISPS}} &= (350 + 0.20 + 1.5 + 0.5 + 1 + 5)\text{ mA} \\
+        I_{\mathrm{ISPS}} &= 357.2\text{ mA}
+    \end{align}
+\end{enumerate}
+
 Algoritma FFT merupakan listing kode yang berfungsi
 untuk menjalankan proses FFT pada data getaran. 
 Algoritma FFT ditulis dengan menggunakan bahasa 
 pemrograman Python seperti pada codelist \ref{lst: fft-esp32}.
 
-\subsubsection{Subsistem Cloud-hosting dan Basis Data}
+\subsubsection{Subsistem Komunikasi, Pengolahan Data, dan Diagnostik Mesin (KDM)}
 
-Subsistem Cloud-Hosting dan Basis Data (CBD) berfungsi sebagai
+Subsistem Komunikasi, Pengolahan Data, dan Diagnostik Mesin (KDM)
+berperan dalam mengelola komunikasi data antara mikrokontroler dan server lokal,
+mengelola data sensor yang diterima dari mikrokontroler sebelum
+diinput ke model \textit{machine learning} dan divisualisasikan pada
+\textit{dashboard}, dan melakukan proses diagnostik mesin berdasarkan
+standar ISO 20816, dan ISO 13373.
 lapisan infrastruktur yang mengintregrasikan perangkat keras
 dengan layanan komputasi, komunikasi, dan penyimpanan data
 berbasis cloud. Subsistem ini mencakup pengelolaan komunikasi data
@@ -1217,19 +1299,28 @@ kondisi motor.
     \label{fig:web-timestamp}
 \end{figure}
 
+
+
+
 \subsubsection{Subsistem Desain Alarm dan Sistem Proteksi}
- Proteksi (DASP) memiliki sistem dalam 
- merancang arus dan suhu batas pada kerja 
- motor, mendesain alarm peringatan dalam bentuk
- notifikasi dan visualisasi pada website, 
- serta mengaktifkan relay proteksi apabila 
- parameter arus dan suhu melewati batas 
- dalam jangka waktu yang ditentukan.
+ Subsistem Desain Alarm dan Sistem Proteksi (DASP)
+ mencakup perancangan rangkaian \textit{220 VAC to 5 VDC} agar
+ sumber listrik rumah tangga dapat digunakan untuk mengoperasikan
+ gawai MONTREAL-VT. Hal ini meliputi PCB ISPS, PCB sistem proteksi motor,
+ dan modul microSD yang membutuhkan sumber tegangan DC 5V.
+ Selain itu, subsistem DASP juga mencakup perancangan rangkaian
+ \textit {comparator} untuk mengoperasikan relay proteksi.
+ Rangkaian ini terdiri atas rangkaian pengkondisian sinyal,
+ \textit{operational amplifier (op-amp)} yang diberikan tegangan referensi,
+ yang berfungsi untuk membandingkan sinyal input dari sensor arus dan suhu,
+ lalu menghasilkan sinyal digital untuk memutus arus menuju motor.
+
  Gambar \ref{fig:flowchart_dasp} menunjukkan
  proses kerja mikrokontroler pada subsistem DASP.
  Program alarm dan proteksi diimplementasikan 
  melalui pemrograman mikrokontroler secara langsung.
 
+ 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\textwidth]{image/doc/pg3.pdf} % Ganti dengan path diagram Anda
@@ -1237,10 +1328,18 @@ kondisi motor.
     \label{fig:flowchart_dasp}
 \end{figure}
 
+ \subsubsection{Rangkaian 220VAC to 5VDC}
+
 Gambar \ref{fig:skematik-rectifier} menunjukkan
-desain skematik dari sistem penyearah dari sumber 220VAC
-menjadi tegangan 5VDC sehingga sumber dapat dihubungkan
-dengan komponen sumber DC seperti mikrokontroler.
+desain skematik dari rangkaian \textit{220 VAC to 5 VDC}.
+Rangkaian ini ditujukan untuk menyuplai beberapa PCB
+pada gawai MONTREAL-VT, termasuk PCB ISPS, PCB sistem proteksi motor,
+dan modul microSD. Maka dari itu, perhitungan
+kapasitas arus total harus dilakukan agar rangkaian 220VAC to 5VDC
+mampu menyuplai arus yang cukup.
+
+\textbf{Perhitungan kapasitas arus PCB sistem proteksi motor:}
+
 
 \begin{figure}[H]
     \centering

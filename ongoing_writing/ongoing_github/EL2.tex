@@ -3,6 +3,7 @@
 \usepackage{multirow}
 \usepackage[table]{xcolor}
 \usepackage{enumerate}
+\usepackage{enumitem}
 
 % --- Memasukkan Data Dokumen Menggunakan Perintah Baru ---
 \projectcode{EL2}
@@ -122,7 +123,7 @@ dan batas kenaikan suhu maksimum pada winding.
         sistem operasi \textit{Android} dan \textit{iOS}.
 
         \item \textbf{Kelebihan\cite{SKFGroup2025}}
-        \begin{enumerate}[1.]
+        \begin{enumerate}[label=\arabic*.]
             \item \textit{Magnet base} untuk memudahkan pemasangan gawai pada mesin.
             \item Rentang suhu operasi dari -20  hingga 60 $^\circ$C.
             \item Rentang frekuensi internal sensor
@@ -141,16 +142,16 @@ dan batas kenaikan suhu maksimum pada winding.
             
             \begin{tabular}{lll}
             \textit{Sampling rate}  & 256 Hz hingga 25.6 kHz\\
-            Panjang sampel          & 256 hingga 8192 sampel (Enlight proCollect App dan Enlight Centre)\\
-                                    & 256 hingga 32768 sampel (SKF QuickCollect App)\\
+            Panjang sampel          & 256 hingga 8192 sampel\\ %% (Enlight proCollect App dan Enlight Centre)\\
+                                    & 256 hingga 32768 sampel\\ %% (SKF QuickCollect App)\\
             \end{tabular}
 
             \item Spektrum / FFT
             
             \begin{tabular}{lll}
             Frekuensi maksimum  & 100 Hz hingga 10 kHz \\
-            Resolusi            & 100 hingga 3200 baris (Enlight proCollect App dan Enlight Centre) \\
-                                & 100 hingga 12800 baris (SKF QuickCollect)
+            Resolusi            & 100 hingga 3200 baris \\ %%(Enlight proCollect App dan Enlight Centre) \\
+                                & 100 hingga 12800 baris \\ %%(SKF QuickCollect)
             \end{tabular}
 
             \item Opsi High-Pass Filter (HPF)
@@ -176,8 +177,8 @@ Keterangan;
 
 \begin{tabular}{lll}
     Gravity (g)     & = 9.8 $m/s^2$     & Satuan ukur percepatan getaran \\
-    Hertz (Hz)      &                   & Satuan ukur frekuensi\\
-    bit             &                   & Satuan ukur ...\\
+    Hertz (Hz)      &                   & Satuan ukur frekuensi \\
+    Bit (\textit{Binary digit})         &                   & Satuan ukur komunikasi digital\\
 \end{tabular}
 
     % \item \textbf{Siemens SIDRIVE IQ (Komersial)}
@@ -211,7 +212,7 @@ Keterangan;
     %     \item \textbf{Kontribusi  MONTREAL-VT:} Mengimplementasikan pemrosesan sinyal getaran dan mengembangkan algoritma konversi domain waktu yang merepresentasikan getaran ke domain frekuensi guna mendapatkan informasi kondisi motor induksi satu-fasa. MONTREAL-VT juga dilengkapi dengan fitur klasifikasi keparahan getaran dengan mengacu pada standar \textit{International Organization for Standardization} (ISO).
     %     % visualisasi data pada laman web berbasis cloud, serta mengembangkan algoritma diagnostik berbasis parameter getaran dan suhu.
     % \end{enumerate}
-    \item \textbf{Riset:} \textit{Signal based condition monitoring techniques for fault detection and diagnosis of induction motors: A state-of-the-art review \cite{Gangsar2020}}
+    \item \textbf{Riset:} \textit{Signal based condition monitoring techniques for fault detection and diagnosis of induction motors: A state-of-the-art review \cite{Gangsar2020}}.
     \begin{enumerate}
         \item \textbf{Studi}
         
@@ -233,9 +234,14 @@ Keterangan;
                 menargetkan tipe kerusakan apa yang harus diprediksi oleh gawai MONTREAL-VT. 
         \item \textbf{Kontribusi MONTREAL-VT} 
 
-                Mengembangkan gawai yang ditujukan untuk
-                melaksanakan \textit{condition monitoring} pada
-                motor induksi satu fasa.
+                Mengimplementasikan teknik \textit{signal-based condition monitoring}
+                dengan memanfaatkan integrasi mikrokontroler dengan sensor
+                MEMS akselerometer, sensor suhu kontak, dan sensor arus CT.
+                Komponen tersebut merupakan solusi produk berbiaya rendah
+                yang mampu diaplikasikan pada motor induksi satu-fasa.
+                Selain itu, MONTREAL-VT juga mengimplementasikan algoritma
+                klasifikasi kerusakan motor dengan mengacu pada standar \textit{fault
+                signature frequency} seperti yang telah dijelaskan pada riset Gangsar et al.\cite{Gangsar2020}. 
     \end{enumerate}
 
     \item \textbf{Riset:} \textit{A Comprehensive Review of Condition Based Prognostic Maintenance (CBPM) for Induction Motor \cite{Kumar2019}.}
@@ -243,31 +249,51 @@ Keterangan;
 
         \item \textbf{Studi}
         
-                Artikel ini menyajikan aspek-aspek penting dari
+                Artikel ini membahas mengenai aplikasi model
+                \textit{Support Vector Machine} (SVM) dan \textit{K-Nearest Neighbor}
+                (KNN) untuk mendeteksi kerusakan dari motor induksi tiga-fasa menggunakan
+                metode akustik. Artikel ini menyajikan aspek-aspek penting dari
                 \textit{condition monitoring} pada motor induksi, salah satunya adalah
                 langkah-langkah prosedural dalam tata laksana \textit{condition monitoring}.
                 Artikel ini membagi prosedur \textit{condition monitoring} menjadi
                 lima tahapan;
 
-                \begin{enumerate}
+                \begin{enumerate} [label=\arabic*.] % Outputs: a), b), c)
                     \item   Pengukuran dengan menggunakan sensor.
                     \item   Data akuisisi untuk mendapatkan fitur.
                     \item   Deteksi dan klasifikasi kerusakan.
                     \item   Diagnostik untuk penentuan kondisi mesin sehat dan rusak. 
                 \end{enumerate}
 
-                Selain itu, artikel ini juga menyajikan informasi mengenai
+                Artikel ini juga menyajikan informasi mengenai
                 implementasi metode \textit{machine learning} dalam diagnostik motor.
-                Model yang telah diimplementasikan dalam diagnostik motor. Jaringan syaraf tiruan (JST)
-                atau lebih dikenal dengan \textit{artificial neural networks} (ANN) diimplementasikan
-                untuk mendeteksi kerusakan rotor bar dan keselarasan\cite{Su2007},
-                
+                % Mayoritas pendekatan \textit{machine learning} yang diimplementasikan
+                % pada riset mengenai otomatisasi klasifikasi kerusakan pada mesin.
+                Model yang umum diterapkan meliputi SVM \cite{Kumar2019, Gangsar2018},
+                Bayesian \cite{Kumar2019}, LSTM Neural Network \cite{Xiao2018}, Nearest Neighbor\cite{Glowacz2018, Glowacz2016,Samanta2016},
+                K-Means\cite{Glowacz2017}, hingga PCA\cite{Kumar2019,Gangsar2020}.
 
         \item \textbf{Relevansi dengan MONTREAL-VT}
         
-                MONTREAL-VT 
+                MONTREAL-VT merupakan produk yang harus mengimplementasikan
+                \textit{condition monitoring} pada motor induksi
+                yang sesuai dengan prosedur yang telah menjadi standar.
+                Maka dari itu, segala aspek yang berkaitan dengan \textit{condition monitoring}
+                seperti lokasi dan orientasi sensor, parameter yang diukur, dan metode analisis data harus
+                sesuai dengan prosedur seperti yang telah dijelaskan pada riset \cite{Kumar2019}.\
+                Selain metode \textit{rule-based diagnostics}, metode \textit{machine learning}
+                juga diimplementasikan pada MONTREAL-VT sebagai media komparasi dalam
+                diagnosa kerusakan motor.
         
         \item \textbf{Kontribusi MONTREAL-VT}
+        
+                MONTREAL-VT menerapkan model \textit{K-Nearest Neighbor} dan
+                model \textit{Decision Tree} sebagai pendekatan deteksi kerusakan
+                selain menggunakan \textit{rule-based diagnostics}. Sebagai tambahan,
+                untuk mengkalkulasikan tingkat kerusakan motor dan prediksi
+                waktu \textit{breakdown}, model \textit{linear regression} diterapkan
+                pada sistem diagnostik MONTREAL-VT.
+
     \end{enumerate} 
 
     \item \textbf{Riset:} \textit{Design and Evaluation of Low-Cost Vibration-Based Machine
@@ -275,10 +301,21 @@ Keterangan;
         \begin{enumerate}
             \item \textbf{Studi:} Artikel ini menyajikan proses desain dan implementasi
             sistem pemantauan kondisi mesin \textit{rotary tedder} berbasis getaran dengan biaya minimal.
-            Gawai terdiri atas mikrokontroler AVR ATmega 128 yang diprogram dengan  bahasa \textit{assembler}.
+            Gawai terdiri atas mikrokontroler AVR ATmega 128 yang diprogram menggunakan \textit{assembler}.
             Pada penelitian ini, beberapa tipe sensor diuji untuk mendapatkan
             rasio harga-to-kinerja yang optimal, sensor yang diuji meliputi
             ADXL356, MEAS 810M1, dan TE 820M1.
+            \item \textbf{Relevansi dengan MONTREAL-VT:} Penelitian ini
+            memberikan referensi dalam pendekatan instrumentasi,
+            kalibrasi, dan pengkondisian sinyal. Selain itu,
+            penelitian ini memberikan saran agar perancang sistem
+            analisis getaran melakukan analisis RMS, analisis RMS-to-peak,
+            dan analisis pemasangan sensor atau transduser dengan mengawasip
+            RMS.
+            \item \textbf{Kontribusi MONTREAL-VT:}
+            MONTREAL-VT mengimpelementasikan sensor akselerometer ADXL345
+            pada gawai untuk melakukan analisis getaran pada motor listrik
+            dengan rating daya rendah.
         \end{enumerate}
 
     \item \textbf{Riset:} \textit{Health Monitoring of Induction Motor through Vibration Analysis} \cite{Sonowal2019}
@@ -362,7 +399,7 @@ Keterangan;
 pengukuran dan evaluasi dari getaran mesin. ISO 20816 menjelaskan
 besaran fisik yang relevan pada proses pengukuran getaran pada mesin, termasuk
 motor induksi;
-\textit{displacement} ($\mu m$),\textit{velocity} ($m/s$) pada
+\textit{displacement} ($\mu m$), \textit{velocity} ($mm/s$) pada
 pengukuran \textit{housing}, dan \textit{displacement peak-to-peak}.
 % \textit{Broadband RMS} merupakan landasan untuk melakukan analisis.
 % Panduan ini juga menyajikan model untuk menentukan tingkat keparahan
@@ -373,11 +410,11 @@ Panduan ini menyajikan standar indikator untuk menentukan toleransi
 getaran pada mesin melalui klasifikasi keparahan getaran (\textit{vibration severity})
 sesuai dengan kelas mesin yang digunakan (I/II/III/IV). Oleh karena itu, kelas mesin
 harus diketahui terlebih dahulu sebelum menggunakan metode keparahan getaran.
+Pembagian kelas mesin menurut ISO 20816 tercantum pada tabel \ref{tab:klasifikasi_mesin}.
 
-Pembagian kelas mesin menurut ISO 20816 tercantum pada tabel \ref{tab:klasifikasi_mesin}
     \begin{table}[H]
     \centering
-    \caption{Tabel klasifikasi kelas mesin berdasarkan rating daya dan fondasi mesin}
+    \caption{Tabel klasifikasi kelas mesin berdasarkan rating daya dan fondasi mesin \cite{GIRDHAR200411}}
     \label{tab:klasifikasi_mesin}
     \begin{tabular}{|p{3cm}|p{6cm}|} \hline
         \textbf{Kelas}                    & \textbf{Definisi}                                                                 \\  \hline
@@ -395,9 +432,9 @@ Pembagian kelas mesin menurut ISO 20816 tercantum pada tabel \ref{tab:klasifikas
 
     \begin{table}[H]
     \centering
-    \caption{Tabel klasifikasi keparahan getaran berdasarkan ISO 20816-1}
+    \caption{Tabel klasifikasi keparahan getaran berdasarkan ISO 20816-1 \cite{GIRDHAR200411}}
     \label{tab:vibration_severity}
-    \begin{tabular}{|p{3cm}|p{3cm}|p{2cm}|p{2cm}|p{2cm}|p{2cm}|}  \cline{1-6}
+    \begin{tabular}{|p{2.5cm}|p{2.5cm}|p{2cm}|p{2cm}|p{2cm}|p{2cm}|}  \cline{1-6}
         \multicolumn{2}{|c|}{Rentang Keparahan Getaran} & \multicolumn{4}{|c|}{Penilaian kualitas tergantung kelas mesin} \\ \cline{0-5}
         Velocity - in/s -Peak   & Velocity - mm/s - RMS & I     & II    & III   & IV    \\ \hline
         0.015                   & 0.28                      & \cellcolor{green!70}      & \cellcolor{green!70}      & \cellcolor{green!70}      & \cellcolor{green!70}      \\ \hline
@@ -418,10 +455,10 @@ Pembagian kelas mesin menurut ISO 20816 tercantum pada tabel \ref{tab:klasifikas
 
 \textbf{Penerapan pada proyek:} 
 \begin{enumerate}
-    \item ISO 20816-1 menyarankan penempatan pada \textit{Drive End} dan \textit{Non-Drive End} bearing pada bagian mesin non-rotating.
-    \item ISO 20816-1:2016 menjelaskan bahwa kecepatan RMS merupakan metrik yang konvensional digunakan pada pengukuran getaran pada bearing-housing. Maka dari itu, software harus dibekali dengan fiture konversi antara akselerasi, kecepatan, dan perpindahan posisi per frekuensi  yang dibutuhkan pada proses FFT.
-    \item Rentang frekuensi dan \textit{sampling rate} harus sesuai sehingga mampu menangkap frekuensi rotasi dari motor dan harmonik. Maka dari itu, MEMS harus memiliki bandwidth yang tak cukup rendah atau kasar. Pertimbangan ini harus konsisten setelah pemilihan mikrokontroler karena \textit{sampling rate}, \textit{buffer size}, dan resolusi bin FFT berkaitan satu sama lain.
-    \item Orientasi dan posisi mounting harus mencakup tiga sumbu (radial horizontal, vertical, axial) atau minimal radial horizontal dan vertikal.
+    \item ISO 20816-1 menyarankan penempatan pada \textit{Drive End} dan \textit{Non-Drive End} bearing pada bagian mesin non-rotating. Hal ini bertujuan agar lokasi sensor akselerometer berdekatan dengan lokasi bearing motor.
+    \item ISO 20816-1:2016 menjelaskan bahwa kecepatan RMS merupakan metrik yang konvensional digunakan pada pengukuran getaran pada bearing-housing. Maka dari itu, perangkat lunak sistem harus dibekali dengan fitur konversi antara akselerasi, kecepatan, dan perpindahan posisi per frekuensi  yang dibutuhkan pada proses FFT.
+    \item Rentang frekuensi dan \textit{sampling rate} harus sesuai sehingga mampu menangkap frekuensi rotasi dari motor dan harmonik. Maka dari itu, sensor harus memiliki \textit{bandwidth} yang cukup tinggi. Pertimbangan ini harus konsisten setelah pemilihan mikrokontroler karena \textit{sampling rate}, \textit{buffer size}, dan resolusi bin FFT berkaitan satu sama lain.
+    \item Orientasi dan posisi letak gawai harus mencakup tiga sumbu (radial horizontal, vertical, axial) atau minimal radial horizontal dan vertikal.
     \item Klasifikasi keparahan fault merupakan fitur downstream yang merujuk pada model 4 Zona ISO 20816-1:2016. Model 4 Zona mengklasifikasikan kondisi mesin dengan menggunakan RMS vibration velocity untuk bagian mesin non-rotating dan rotasi peak-to-peak shaft.
 \end{enumerate}
 
