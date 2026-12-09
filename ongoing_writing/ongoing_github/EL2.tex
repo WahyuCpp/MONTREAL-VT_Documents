@@ -482,7 +482,7 @@ Pembagian kelas mesin menurut ISO 20816 tercantum pada tabel \ref{tab:klasifikas
     \item ISO 20816-1:2016 menjelaskan bahwa kecepatan RMS merupakan metrik yang konvensional digunakan pada pengukuran getaran pada bearing-housing. Maka dari itu, perangkat lunak sistem harus dibekali dengan fitur konversi antara akselerasi, kecepatan, dan perpindahan posisi per frekuensi  yang dibutuhkan pada proses FFT.
     \item Rentang frekuensi dan \textit{sampling rate} harus sesuai sehingga mampu menangkap frekuensi rotasi dari motor dan harmonik. Maka dari itu, sensor harus memiliki \textit{bandwidth} yang cukup tinggi. Pertimbangan ini harus konsisten setelah pemilihan mikrokontroler karena \textit{sampling rate}, \textit{buffer size}, dan resolusi bin FFT berkaitan satu sama lain.
     \item Orientasi dan posisi letak gawai harus mencakup tiga sumbu (radial horizontal, vertical, axial) atau minimal radial horizontal dan vertikal.
-    \item Klasifikasi keparahan fault merupakan fitur downstream yang merujuk pada model 4 Zona ISO 20816-1:2016. Model 4 Zona mengklasifikasikan kondisi mesin dengan menggunakan RMS vibration velocity untuk bagian mesin non-rotating dan rotasi peak-to-peak shaft.
+    \item Klasifikasi keparahan fault merupakan fitur downstream yang merujuk pada \textit{4-Zones Model} ISO 20816-1:2016. \textit{Four-Zones Model} mengklasifikasikan kondisi mesin dengan menggunakan RMS vibration velocity untuk bagian mesin non-rotating dan rotasi peak-to-peak shaft.
 \end{enumerate}
 
 \subsubsection{ISO 13373-1:2002}
@@ -500,8 +500,85 @@ yang diintal secara permanen, semi-permanen, dan portabel.
         \includegraphics[width=1\textwidth]{image/doc/iso_13373_2.png} 
         \caption{Blok diagram sistem pemantauan getaran portabel}
         \label{fig:vibration_monitoring_system}
-    \end{figure} 
+\end{figure} 
 
+Standar ISO 13373-1:2002 menyatakan bahwa sistem pemantauan
+kondisi mesin berbasis getaran tidak cukup hanya mengandalkan
+pengukuran \textit{broad-band} sebagaimana dijelaskan pada ISO 10816.
+Sistem pemantauan kondisi mesin berbasis getaran harus memiliki
+fitur sebagai berikut:
+
+\begin{itemize}
+    \item \textit{spectral analysis}
+    \item proses pemfilteran
+    \item \textit{time-wave form} dan \textit{orbits}
+    \item analisis vektor terhadap magnituda dan fasa
+    \item analisis \textit{envelope} berfrekuensi tinggi.
+\end{itemize}
+
+Standar ini juga menjelaskan bahwa lokasi transduser pada mesin
+tergantung pada tipe mesin dan jenis parameter utama yang diawasi.
+Tipe mesin yang akan diuji pada proyek ini adalah motor
+induksi satu-fasa dari kipas angin berdaya rendah. Lampiran A
+ISO 13373-1:2002 menyajikan tabel rekomendasi parameter dan lokasi
+transduser pada sistem.
+
+\begin{table}[H]
+    \centering
+    \caption{Tabel rekomendasi parameter dan lokasi transduser untuk motor kipas angin}
+    \label{tab:transducer_location}
+    \begin{tabular}{|p{4cm}|p{4cm}|}
+        \hline
+        \textbf{Tipe Motor} & Motor Kipas Angin Kecil dan Sedang dengan Rolling Element Bearings\\
+        \hline
+        \textbf{Parameter Evaluasi} & kecepatan atau akselerasi\\
+        \hline
+        \textbf{Tipe Transduser} & transduser kecepatan atau akselerasi\\
+        \hline
+        \textbf{Lokasi Transduser} & 2 tepi bearing dan housing motor\\
+        \hline
+        \textbf{Orientasi Transduser} & radial X/Y dan aksial Z\\
+        \hline
+    \end{tabular}
+\end{table} 
+
+Pada lampiran B, standar ISO 13373-1:2002 menyajikan
+prosedur jejak data yang harus diambil apabila
+pemantauan kondisi mesin berbasis getaran akan dilakukan.
+Data yang harus diambil meliputi hal berikut;
+
+\begin{table}[H]
+    \centering
+    \caption{Tabel jejak data dalam pemantauan kondisi berbasis getaran}
+    \label{tab:traceability}
+    \begin{tabular}{|p{3cm}|p{5cm}|p{5cm}|}
+        \hline
+                                & \textbf{Informasi Operasional} & \textbf{Contoh}\\
+    \hline
+    \textbf{Detil Mesin}        & ID Mesin                          & Kode Mesin, Nomor Seri \\
+                                & Tipe Mesin                        & Motor Induksi, Pompa, Kompresor \\
+                                & Sumber Daya                       & Listrik, Hidrolik, Pneumatik \\ 
+                                & Rating Daya                       & 1 HP, 2 HP, 3 HP \\
+                                & Konfigurasi                       & Belt-drive\\
+                                & Tipe bearing                      & Ball Bearing, Roller Bearing \\
+                                & Tipe fondasi                      & Rigid, Flexible \\
+    \hline
+    \textbf{Detil Pengukuran}   & Waktu dan tanggal pengukuran      & 01 Januari 2024, 10:00 WIB \\
+                                & Lokasi pengukuran                 & Bearing Housing, Shaft \\
+                                & Tipe transduser                   & Akselerometer, Velocimeter \\
+                                & Orientasi transduser              & Radial X/Y, Axial Z \\
+                                & Parameter pengukuran              & Kecepatan RMS, Akselerasi RMS \\
+                                & Satuan pengukuran                 & mm/s, g, m/s² \\
+                                & Metode peletakkan transduser      & Magnet, Adhesive, Stud Mount \\
+                                & FFT atau pemrosesan sinyal lain   & Ya, Tidak \\
+                                & Kecepatan putar selama pengukuran & 1500 RPM, 3000 RPM \\
+                                & Parameter operasi lainnya         & Suhu, Arus, Tegangan \\
+                                & Data kalibrasi                    & Ya, Tidak \\
+                                \hline
+
+
+    \end{tabular}
+\end{table} 
 
 % Panduan ini berisi mengenai petunjuk jenis
 % sistem pemantauan, tipe pengukuran, panduan jenis transduser, besaran
